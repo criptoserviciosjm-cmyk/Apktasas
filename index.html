@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Remesas tasas</title>
+  <meta name="theme-color" content="#0b3d3d" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brandIcon" src="assets/icon-192.png" alt="Remesas tasas" />
+        <div class="brandText">
+          <div class="brandName">Remesas tasas</div>
+          <div class="brandSub">Tasas diarias</div>
+        </div>
+      </div>
+      <button id="refreshBtn" class="btn" title="Actualizar">Actualizar</button>
+    </header>
+
+    <section class="cards">
+      <article class="card">
+        <div class="cardHeader">
+          <div class="pill">
+            <img class="pillIcon" src="assets/usd.png" alt="USD" />
+            <span class="pillText">USD-BCV</span>
+            <img class="pillIcon" src="assets/flag-ve.png" alt="Venezuela" />
+          </div>
+        </div>
+        <div class="bigNumber" id="usdBcv">--</div>
+        <div class="smallHint">USD ↔ VES (BCV)</div>
+      </article>
+
+      <article class="card">
+        <div class="cardHeader">
+          <div class="pill">
+            <img class="pillIcon" src="assets/flag-br.png" alt="Brasil" />
+            <span class="pillText">Brasil → Venezuela</span>
+            <img class="pillIcon" src="assets/flag-ve.png" alt="Venezuela" />
+          </div>
+        </div>
+        <div class="bigNumber" id="brVe">--</div>
+        <div class="smallHint">BRL → VES</div>
+      </article>
+
+      <article class="card">
+        <div class="cardHeader">
+          <div class="pill">
+            <img class="pillIcon" src="assets/flag-ve.png" alt="Venezuela" />
+            <span class="pillText">Venezuela → Brasil</span>
+            <img class="pillIcon" src="assets/flag-br.png" alt="Brasil" />
+          </div>
+        </div>
+        <div class="bigNumber" id="veBr">--</div>
+        <div class="smallHint">VES → BRL</div>
+      </article>
+    </section>
+
+    <section class="status">
+      <div class="statusLeft">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Solo lectura</span>
+      </div>
+      <div class="statusRight">
+        <span class="muted">Última actualización</span>
+        <span id="lastUpdated">--</span>
+      </div>
+    </section>
+
+    <section class="footerMsg">
+      <div class="footerCard">
+        <div class="footerText">TASA SUJETA A CAMBIOS SIN PREVIO AVISO</div>
+      </div>
+    </section>
+
+    <section class="howto">
+      <details>
+        <summary>¿Cómo cambio las tasas?</summary>
+        <div class="howtoBody">
+          <ol>
+            <li>Abre el archivo <code>rates.json</code> y edita los valores.</li>
+            <li>Guarda y vuelve a subir el sitio a Netlify (re-deploy).</li>
+            <li>En el teléfono, abre la app y toca <b>Actualizar</b> (o cierra/abre).</li>
+          </ol>
+          <p class="muted">Nota: La app es de solo lectura para tus clientes. Tú actualizas editando <code>rates.json</code> y publicando de nuevo.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
